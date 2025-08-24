@@ -1,0 +1,81 @@
+﻿<mah:MetroWindow x:Class="MonoInspector.GUI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:vm="clr-namespace:MonoInspector.GUI.ViewModels"
+        xmlns:helper="clr-namespace:MonoInspector.GUI.Helpers"
+        mc:Ignorable="d"
+        Title="{Binding Title}" TitleCharacterCasing="Normal"
+        mah:DialogParticipation.Register="{Binding}"
+        Height="450" Width="800"
+        ResizeMode="CanMinimize"
+        DataContext="{Binding MainWindowViewModel, Source={StaticResource ViewModelLocator}}">
+
+    <mah:MetroWindow.LeftWindowCommands>
+        <mah:WindowCommands>
+            <Button Command="{Binding ThemeCommand}" ToolTip="Dark Mode">
+                <iconPacks:PackIconPhosphorIcons Kind="{Binding ThemeIconKind}" />
+            </Button>
+        </mah:WindowCommands>
+    </mah:MetroWindow.LeftWindowCommands>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <GroupBox
+                      Header="Account"
+                      UseLayoutRounding="True">
+                <StackPanel>
+                    <TextBox Margin="10"
+                             BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                             mah:TextBoxHelper.UseFloatingWatermark="True"
+                             mah:TextBoxHelper.Watermark="Account"
+                             Text="{Binding SelectedAccount.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <PasswordBox Margin="10 0 10 10"
+                                 BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                                 mah:TextBoxHelper.UseFloatingWatermark="True"
+                                 mah:TextBoxHelper.Watermark="Password"
+                                 Style="{StaticResource MahApps.Styles.PasswordBox.Button.Revealed}"
+                                 helper:PasswordBoxHelper.BoundPassword="{Binding SelectedAccount.Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <ComboBox BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                              Margin="10 0 10 10" 
+                              ItemsSource="{Binding Servers}"
+                              SelectedItem="{Binding SelectedServer, Mode=TwoWay}"
+                              SelectedIndex="0"
+                              DisplayMemberPath="Name"/>
+
+                    <Button x:Name="btnLogin"
+                            Content="Login"
+                            BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                            Margin="10 0 10 10"
+                            Command="{Binding LoginCommand}"/>
+
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <Grid Grid.Column="1" Margin="0 10 10 10">
+            <GroupBox Header="Player Information" UseLayoutRounding="True">
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedServer.Name}" FontWeight="Bold" FontSize="16" Margin="10"/>
+                    <TextBlock Text="{Binding SelectedServer.Address}" Margin="10"/>
+                    <TextBlock Text="{Binding SelectedServer.Port}" Margin="10"/>
+                    <TextBlock Text="{Binding SelectedServer.Language}" Margin="10"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</mah:MetroWindow>

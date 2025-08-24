@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DragonBoyMonoInspector.Console": {
+      "commandName": "Project",
+      "commandLineArgs": "D:\\\\Code\\\\Nro\\\\DragonBoy246\\\\Nro_246.exe"
+    }
+  }
+}
